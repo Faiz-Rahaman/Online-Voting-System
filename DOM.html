@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Object Model (DOM) Creation with Games</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url('https://freepngimg.com/thumb/sports_activities/26151-8-outdoor-sports-activities.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: rgba(0, 0, 0, 0.5);
+            border-radius: 8px;
+            box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        h1,
+        p {
+            text-align: center;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+
+        li {
+            padding: 10px;
+            margin-bottom: 5px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        li:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .common-game {
+            font-weight: bold;
+            color: #ffcc00;
+        }
+
+        .selected-game {
+            display: block;
+            margin-top: 10px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>DOM Creation with Games</h1>
+        <p>Click on a game to play!</p>
+        <ul id="gameList">
+            <li class="game">Chess</li>
+            <li class="game">Football</li>
+            <li class="game">Basketball</li>
+            <li class="game">Cricket</li>
+            <li class="game">Hockey</li>
+            <li class="game">Badminton</li>
+            <li class="game">Tennis</li>
+            <li class="game">Table tennis</li>
+        </ul>
+        <p>Most common game played: <span id="commonGame" class="common-game">No games played yet</span></p>
+        <span id="selectedGame" class="selected-game"></span>
+    </div>
+
+    <script>
+        var gameItems = document.getElementsByClassName('game');
+        var gameCount = {};
+
+        for (var i = 0; i < gameItems.length; i++) {
+            gameItems[i].addEventListener('click', function () {
+                var game = this.textContent;
+                if (!gameCount[game]) {
+                    gameCount[game] = 1;
+                } else {
+                    gameCount[game]++;
+                }
+                updateCommonGame();
+                showSelectedGame(game);
+            });
+        }
+
+        function updateCommonGame() {
+            var mostCommonGame = Object.keys(gameCount).reduce(function (a, b) {
+                return gameCount[a] > gameCount[b] ? a : b;
+            });
+            document.getElementById('commonGame').textContent = mostCommonGame;
+        }
+
+        function showSelectedGame(game) {
+            var selectedGame = document.getElementById('selectedGame');
+            selectedGame.textContent = "Selected Game: " + game;
+        }
+    </script>
+</body>
+
+</html>
